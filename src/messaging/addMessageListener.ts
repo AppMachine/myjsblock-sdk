@@ -1,7 +1,7 @@
 import messageApi from './messageApi'
 import { RequestId } from './postMessage'
 
-const DEFAULT_TIMEOUT = 10000 // 10 seconds
+export const DEFAULT_TIMEOUT = 10000 // 10 seconds
 
 export enum MessageApiErrors {
   TIMEOUT_EXCEEDED = 'TIMEOUT_EXCEEDED',
@@ -25,10 +25,17 @@ export type MessageCallback<Response, ErrorCodes> = (
   event: MessageResponse<Response> | MessageErrorResponse<ErrorCodes>
 ) => void
 
+/**
+ * Listens for the App's response to one request.
+ *
+ * @param timeout Milliseconds to wait before failing with `TIMEOUT_EXCEEDED`,
+ *                or `null` to wait until the App responds. Use `null` for
+ *                functions that wait on the user, such as a share sheet.
+ */
 const addMessageListener = <Response, ErrorCodes>(
   requestId: RequestId,
   callback: MessageCallback<Response, ErrorCodes>,
-  timeout = DEFAULT_TIMEOUT,
+  timeout: number | null = DEFAULT_TIMEOUT,
 ) => {
   let timeoutId: number // eslint-disable-line prefer-const
 
@@ -52,15 +59,17 @@ const addMessageListener = <Response, ErrorCodes>(
     }
   }
 
-  timeoutId = setTimeout(() => {
-    callback({
-      requestId,
-      error: MessageApiErrors.TIMEOUT_EXCEEDED,
-      message: 'Timeout exceeded, no response from the App',
-    })
+  if (timeout !== null) {
+    timeoutId = setTimeout(() => {
+      callback({
+        requestId,
+        error: MessageApiErrors.TIMEOUT_EXCEEDED,
+        message: 'Timeout exceeded, no response from the App',
+      })
 
-    messageApi.removeEventListener('message', eventCallback)
-  }, timeout) as unknown as number
+      messageApi.removeEventListener('message', eventCallback)
+    }, timeout) as unknown as number
+  }
 
   messageApi.addEventListener('message', eventCallback)
 }
