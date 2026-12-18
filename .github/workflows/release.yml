@@ -33,5 +33,7 @@ jobs:
       - name: Test
         run: npm run test --silent
 
+      # Recent npm versions refuse to publish a prerelease without --tag.
+      # Every release so far is a beta, and `latest` points to the newest one.
       - name: Publish
-        run: npm publish
+        run: npm publish --tag latest
