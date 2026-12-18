@@ -6,6 +6,8 @@ import {
   showLoader,
   hideLoader,
   getImageUrl,
+  shareFile,
+  saveFile,
 } from '../../src/sdk'
 
 export interface Argument {
@@ -22,6 +24,9 @@ export interface FunctionOption {
   callFunction?: (...args: any[]) => Promise<unknown> // eslint-disable-line @typescript-eslint/no-explicit-any,
   hide?: boolean
 }
+
+// btoa only takes Latin-1, so encode the text as UTF-8 first.
+const toBase64 = (text: string) => btoa(String.fromCharCode(...new TextEncoder().encode(text)))
 
 const functionOverrides: Partial<{ [key in BridgeFunction]: FunctionOption }> = {
   [BridgeFunction.showLoader]: {
@@ -55,6 +60,24 @@ const functionOverrides: Partial<{ [key in BridgeFunction]: FunctionOption }> = 
   },
   [BridgeFunction.hideLoader]: {
     hide: true,
+  },
+  [BridgeFunction.shareFile]: {
+    args: [
+      { name: 'fileName', value: 'hello.txt' },
+      { name: 'content', value: 'Hello from a JS block' },
+    ],
+    description: 'Shares a text file with the given content.',
+    callFunction: (fileName: string, content: string) =>
+      shareFile({ fileName, data: toBase64(content), mimeType: 'text/plain' }),
+  },
+  [BridgeFunction.saveFile]: {
+    args: [
+      { name: 'fileName', value: 'hello.txt' },
+      { name: 'content', value: 'Hello from a JS block' },
+    ],
+    description: 'Saves a text file with the given content.',
+    callFunction: (fileName: string, content: string) =>
+      saveFile({ fileName, data: toBase64(content), mimeType: 'text/plain' }),
   },
 }
 

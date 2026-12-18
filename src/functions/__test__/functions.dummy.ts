@@ -1,4 +1,5 @@
 import BridgeFunction from '../../types/BridgeFunction'
+import { CallOptions } from '../../messaging/callRemoteFunction'
 
 export interface Argument {
   name: string
@@ -11,6 +12,7 @@ export interface FunctionOption {
   args?: Argument[]
   expectedFunctionName?: BridgeFunction
   expectedOptions?: Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+  expectedCallOptions?: CallOptions
 }
 
 const functionsDummyData: Record<BridgeFunction, FunctionOption> = {
@@ -149,6 +151,43 @@ const functionsDummyData: Record<BridgeFunction, FunctionOption> = {
       showCameraOption: true,
       showGalleryOption: false,
     },
+  },
+  [BridgeFunction.shareFile]: {
+    args: [{
+      name: 'options',
+      value: {
+        fileName: 'Report.pdf',
+        data: 'data:application/pdf;base64,JVBERi0xLjQK',
+        subject: 'Report',
+        text: 'See attachment',
+      },
+    }],
+    expectedOptions: {
+      fileName: 'Report.pdf',
+      data: 'data:application/pdf;base64,JVBERi0xLjQK',
+      mimeType: undefined,
+      subject: 'Report',
+      text: 'See attachment',
+    },
+    expectedCallOptions: { timeout: null },
+  },
+  [BridgeFunction.saveFile]: {
+    args: [{
+      name: 'options',
+      value: {
+        fileName: 'Report.pdf',
+        data: 'JVBERi0xLjQK',
+        mimeType: 'application/pdf',
+        showDialog: true,
+      },
+    }],
+    expectedOptions: {
+      fileName: 'Report.pdf',
+      data: 'JVBERi0xLjQK',
+      mimeType: 'application/pdf',
+      showDialog: true,
+    },
+    expectedCallOptions: { timeout: null },
   },
   [BridgeFunction.getUserInfo]: {},
 }
