@@ -8,9 +8,18 @@ declare global {
   const __packageVersion: string
 }
 
+export interface CallOptions {
+  /**
+   * Milliseconds to wait for the App's response, or `null` to wait until it
+   * responds. Defaults to 10 seconds.
+   */
+  timeout?: number | null
+}
+
 const callRemoteFunction = <Response, FunctionErrorCodes>(
   functionName: BridgeFunction,
   args?: Message['arguments'],
+  options: CallOptions = {},
 ): Promise<Response> => new Promise((resolve, reject) => {
     const requestId = uid()
 
@@ -35,7 +44,7 @@ const callRemoteFunction = <Response, FunctionErrorCodes>(
       } else {
         resolve(response.value)
       }
-    })
+    }, options.timeout)
 
     postMessage({
       id: requestId,

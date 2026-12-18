@@ -60,7 +60,7 @@ See all [Notification functions](https://docs.appmachine.com/libraries/javascrip
 
 ### Media
 
-Media includes functions to access device media, like picking images and taking pictures with the device camera.
+Media includes functions to access device media, like picking images and taking pictures with the device camera, and sharing or saving files such as a generated PDF.
 
 See all [Media functions](https://docs.appmachine.com/libraries/javascript/sdk/api/media)
 

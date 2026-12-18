@@ -28,6 +28,10 @@ export { default as navigate } from './navigation/navigate'
 /* Media */
 export { default as pickImage } from './media/pickImage'
 export * from './media/pickImage'
+export { default as shareFile } from './media/shareFile'
+export * from './media/shareFile'
+export { default as saveFile } from './media/saveFile'
+export * from './media/saveFile'
 
 /* User */
 export { default as getUserInfo } from './user/getUserInfo'

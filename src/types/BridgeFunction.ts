@@ -21,6 +21,8 @@ enum BridgeFunction {
 
   /* Media */
   pickImage = 'pickImage',
+  shareFile = 'shareFile',
+  saveFile = 'saveFile',
 
   /* User */
   getUserInfo = 'getUserInfo',

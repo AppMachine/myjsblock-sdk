@@ -19,7 +19,9 @@ describe('SDK Functions - each', () => {
 
   test.each(
     Object.entries(functionsData),
-  )('Calls %s correctly', async (functionName, { args = [], expectedFunctionName, expectedOptions }) => {
+  )('Calls %s correctly', async (functionName, {
+    args = [], expectedFunctionName, expectedOptions, expectedCallOptions,
+  }) => {
     type Functions = Record<string, (...args: unknown[]) => Promise<unknown>>
     const functions = libFunctions as unknown as Functions
 
@@ -28,7 +30,13 @@ describe('SDK Functions - each', () => {
 
     await functions[functionName](...parameters)
 
-    if (args.length || expectedOptions) {
+    if (expectedCallOptions) {
+      expect(callRemoteFunction).toHaveBeenCalledWith(
+        expectedFunctionName ?? functionName,
+        expectedOptions ?? options,
+        expectedCallOptions,
+      )
+    } else if (args.length || expectedOptions) {
       expect(callRemoteFunction).toHaveBeenCalledWith(expectedFunctionName ?? functionName, expectedOptions ?? options)
     } else {
       expect(callRemoteFunction).toHaveBeenCalledWith(expectedFunctionName ?? functionName)
