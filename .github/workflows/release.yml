@@ -5,27 +5,33 @@ on:
     tags:
       - "v*"
 
+  # Publishes the version in package.json on the selected ref.
   workflow_dispatch:
-    inputs:
-      version:
-        description: Version
-        required: true
+
+# Publishing uses npm trusted publishing (OIDC): npm accepts the GitHub
+# Actions identity token of this workflow, so no npm token is stored in the
+# repository. The trusted publisher on npmjs.com must name this file
+# (release.yml); renaming it breaks publishing.
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2.4.0
+      - uses: actions/checkout@v7
+
+      # Trusted publishing needs npm 11.5.1+ and Node 22.14+; Node 24 ships both.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          # Never restore a cache in a release build.
+          package-manager-cache: false
 
       - name: Install dependencies
-        run: npm install
-
-      - name: Set Config
-        run: npm config set access public
-
-      - name: Set Auth Token
-        run: npm config set //registry.npmjs.org/:_authToken ${{ secrets.NPM_TOKEN }}
+        run: npm ci
 
       - name: Build
         run: npm run build

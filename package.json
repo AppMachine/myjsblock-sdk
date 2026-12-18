@@ -13,7 +13,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https: //github.com/AppMachine/appmachine-js-block-sdk.git"
+    "url": "git+https://github.com/AppMachine/myjsblock-sdk.git"
   },
   "keywords": [
     "AppMachine",
@@ -26,9 +26,9 @@
   "author": "appmachine",
   "license": "MIT",
   "bugs": {
-    "url": "https: //github.com/AppMachine/appmachine-js-block-sdk/issues"
+    "url": "https://github.com/AppMachine/myjsblock-sdk/issues"
   },
-  "homepage": "https: //github.com/AppMachine/appmachine-js-block-sdk#readme",
+  "homepage": "https://github.com/AppMachine/myjsblock-sdk#readme",
   "scripts": {
     "dev": "vite",
     "dev:app": "DEV_APP=1 vite --port 4000",
