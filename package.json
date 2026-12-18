@@ -1,6 +1,6 @@
 {
   "name": "@myjsblock/sdk",
-  "version": "0.2.0-beta.8",
+  "version": "0.2.0-beta.9",
   "description": "Javascript SDK that will allow you to build your own AppMachine block",
   "type": "module",
   "source": "src/sdk.ts",
@@ -8,7 +8,9 @@
   "types": "./dist/esm/sdk.d.ts",
   "browser": "./dist/myjsblock-sdk.umd.js",
   "module": "./dist/esm/sdk.js",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https: //github.com/AppMachine/appmachine-js-block-sdk.git"
@@ -21,7 +23,6 @@
     "LowCode",
     "Block"
   ],
-  "files": ["dist"],
   "author": "appmachine",
   "license": "MIT",
   "bugs": {
